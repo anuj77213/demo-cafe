@@ -1,0 +1,53 @@
+/* Customer website ka naya design: hara + malai (fresh look). Rang badalne ho to sirf :root ke rang badlein. */
+:root{--bg:#f2f6f0;--card:#fff;--ink:#12261c;--pri:#1f6f4a;--muted:#6b7d72;--line:#e1eadf;--grad:linear-gradient(135deg,#2f9163,#1b5e3f);--ok:#1c8a5a}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{min-height:auto;color:#f4fff8;border-radius:0 0 34px 34px;background:radial-gradient(110% 80% at 90% 0%,#58bb8c 0%,rgba(88,187,140,0) 55%),linear-gradient(165deg,#0f3a28 0%,#1b5e3f 62%,#2a7d57 100%)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero::before{width:240px;height:240px;right:-70px;top:90px}
+.hero::after{width:130px;height:130px;left:-40px;bottom:60px}
+.hi,.hs{display:none}
+.hw{padding-bottom:30px}
+.bn{font-family:Fraunces,Georgia,serif;font-weight:700;text-transform:none;letter-spacing:0;font-size:24px}
+.bs{letter-spacing:.02em}
+.call{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.hc{text-align:left;padding:38px 0 26px}
+.hc small{letter-spacing:.14em;color:#b9f0d3}
+.hh{font-family:Fraunces,Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.04;font-size:clamp(42px,12vw,78px)}
+.hh span{color:#ffd9a8;font-style:italic;font-weight:500}
+.hb{flex-direction:column;align-items:flex-start;gap:20px}
+.hb p{max-width:330px;font-size:14px;color:#dff6e8}
+.cta{border:0;border-radius:99px;background:#fff;color:#12261c;overflow:hidden;align-items:center;padding:5px 5px 5px 0}
+.cta span{padding:10px 8px 10px 22px}
+.cta b{background:#ffd9a8;color:#12261c;border-radius:50%;width:38px;height:38px;padding:0}
+.mq{margin-top:16px;background:#ffe9cf;color:#7a4a1a}
+.mt{font-family:Fraunces,Georgia,serif;font-style:italic;text-transform:none;letter-spacing:.05em;font-size:17px}
+.qh,.sec h3{font-family:Fraunces,Georgia,serif;font-weight:700;text-transform:none;letter-spacing:0}
+.qh{font-size:27px}
+.qk i{border-radius:22px;width:70px;height:70px;box-shadow:0 8px 18px rgba(18,38,28,.12)}
+.sur{background:linear-gradient(135deg,#12261c,#1f6f4a);border-radius:22px}
+.tbar{border-radius:22px;box-shadow:0 6px 20px rgba(18,38,28,.06)}
+.tbs button{border-radius:14px}
+.s{border-radius:99px;padding:13px 20px}
+.tab{border-radius:12px;padding:9px 18px}
+.tab.on{background:var(--pri);border-color:var(--pri)}
+.tab:first-child:not(.on){background:#e5f4ea;border-color:#b7dcc6;color:#1b5e3f}
+.sec{border-radius:26px;box-shadow:0 8px 26px rgba(18,38,28,.07)}
+.sh{border-radius:26px 26px 0 0}
+.sh h3{font-size:28px;font-weight:700}
+.it{border-bottom:1px solid var(--line)}
+.em{border-radius:18px;transform:none!important}
+.add,.stp{border-radius:99px;border:1.5px solid var(--pri);background:#fff;box-shadow:0 6px 14px rgba(31,111,74,.18)}
+.add{color:var(--pri)}.stp{color:var(--pri)}
+.pr{color:var(--pri)}
+.hot{background:#e5f4ea;color:#1b5e3f}
+.sec .nt{background:#ffe9cf;color:#7a4a1a}
+footer a{color:var(--pri)}
+.bar button{border-radius:99px;box-shadow:0 12px 28px rgba(27,94,63,.4)}
+#toast{background:#12261c}
+.more{background:var(--pri)}
+.go{border-radius:99px}
+.pn{border-radius:26px 26px 0 0}.box{border-radius:18px}
+.dp a,.dp button{border-radius:14px}
+.dp button.sw{background:var(--ink)}
+.tbs button.on{background:var(--grad)}
+.it:active{background:#f5faf4}
