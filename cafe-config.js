@@ -17,9 +17,9 @@ window.CAFE_CFG = {
   billPhone: "9999999999",
 
   /* Menu publish ke liye: cafe ka apna GitHub repo */
-  repoOwner: "YOUR-GITHUB-USERNAME",
-  repo: "YOUR-REPO-NAME",
-  siteUrl: "https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/",
+  repoOwner: "anuj77213",
+  repo: "demo-cafe",
+  siteUrl: "https://anuj77213.github.io/demo-cafe/",
 
   /* Website ke upar ghoomti line, aur Popular tab ke dishes (menu ke naam bilkul wahi likhein) */
   marquee: "Coffee  ✦  Sandwiches  ✦  Pizza  ✦  Pasta  ✦  Fries  ✦  Shakes  ✦  Desserts  ✦  ",
