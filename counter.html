@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0e131b"><link rel="manifest" href="counter-manifest.json"><link rel="icon" type="image/png" href="counter-icon-192.png"><link rel="apple-touch-icon" href="counter-icon-192.png"><title>The Yuvi's Cafe – Counter</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fffaf1;color:#2d2218}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:#fff;border-bottom:1px solid #f3e5cd;position:sticky;top:0}
+h1{margin:0;font-size:20px}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:9px 18px;background:linear-gradient(135deg,#ff8a1f,#e8420b);color:#fff;cursor:pointer}
+button.g{background:#fff;color:#e8590c;border:1px solid #f3e5cd;padding:6px 14px}
+#st{font-size:13px;color:#7a6c5d}
+main{padding:20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.o{background:#fff;border:1px solid #f3e5cd;border-radius:16px;padding:16px}.o.new{border-color:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.2)}
+.o h3{margin:0}.o ul{margin:8px 0;padding-left:18px}.n{color:#7a6c5d;font-size:14px}.pbtn{display:inline-block;background:linear-gradient(135deg,#ff8a1f,#e8420b);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px 18px}
+.o.done{border-color:#1c8a5a;background:#effaf3}
+.bd{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.bd.n{background:#ffe8d6;color:#b9482a}.bd.d{background:#1c8a5a;color:#fff}
+.pbtn.dn{background:#fff;color:#1c8a5a;border:1px solid #1c8a5a}
+span.tb{display:inline-block;background:#2a1710;color:#fff;border-radius:10px;padding:2px 12px;margin-right:8px;font-size:22px}
+button.cl{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:#fff;color:#7a6c5d;border:1px solid #f3e5cd;font-size:16px;line-height:1}button.cl:hover{background:#ffe8d6;color:#c0392b}
+.o{position:relative}.o h3{padding-right:38px}
+button.x{color:#c0392b;border-color:#f3c9c4}
+.bd.n{background:#ffe8d6;color:#b9482a}
+.mt2{display:flex;gap:8px;padding:10px 16px 0;flex-wrap:wrap}.mt2 input,.mf input,.ex input{font:inherit;padding:9px;border:1px solid #f3e5cd;border-radius:10px;min-width:0}
+#mb{position:fixed;inset:0;background:#fffaf1;z-index:50;overflow:auto;display:none;flex-direction:column}#mb.on{display:flex}
+.mh{position:sticky;top:0;background:#fff;border-bottom:1px solid #f3e5cd;padding:12px 16px;display:flex;gap:10px;align-items:center;z-index:2}.mh h2{margin:0;font-size:18px;flex:1}
+#mchips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px}#mchips button{flex:none}
+.g.on{background:#2a1710;color:#fff;border-color:#2a1710}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #f3e5cd;background:#fff}.mi.on{background:#effaf3}
+.q{display:flex;align-items:center;gap:10px}.q button{width:38px;height:38px;padding:0;font-size:20px;border-radius:50%}.q span{min-width:22px;text-align:center;font-weight:700}
+.mf{position:sticky;bottom:0;background:#fff;border-top:1px solid #f3e5cd;padding:10px 16px;display:grid;gap:8px;z-index:2;margin-top:auto}
+#im,#ifm{position:fixed;inset:0;background:#fffaf1;z-index:55;overflow:auto;display:none;flex-direction:column}#ifm{z-index:56}#im.on,#ifm.on{display:flex}
+#ifb label{font-size:13px;font-weight:700;color:#7a6c5d}#ifb input,#ifb select,.mf select{font:inherit;padding:11px;border:1px solid #f3e5cd;border-radius:10px;width:100%;box-sizing:border-box}
+a.gl{font-weight:700;border:1px solid #f3e5cd;border-radius:99px;padding:6px 14px;color:#e8590c;text-decoration:none;background:#fff}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid #f3e5cd;background:#fff}
+#bill{display:none}
+@media print{body>*:not(#bill){display:none!important}#bill{display:block;box-sizing:border-box;width:48mm;padding:2mm 3mm;font:12px/1.35 monospace;color:#000;background:#fff}@page{size:auto;margin:0}.r{display:flex;justify-content:space-between;gap:6px}.yb{font-size:11px;margin:0 -2mm}.it{display:grid;grid-template-columns:1fr 2.4ch 4.6ch 7ch;gap:0 3px}.it span+span{text-align:right;white-space:nowrap}.it span:first-child{overflow-wrap:anywhere}.c{text-align:center}hr{border:0;border-top:1px dashed #000}}
+</style><link rel="stylesheet" href="counter-theme.css"><script>(function(){var M={dark:"#0e131b",light:"#faf5ec"},mq=window.matchMedia?matchMedia("(prefers-color-scheme: light)"):null;window.setCT=function(m,s){if(m!=="light"&&m!=="dark"&&m!=="auto")m="dark";if(!s){try{localStorage.setItem("cth",m)}catch(e){}}window.CTM=m;var r=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",r);var t=document.querySelector('meta[name="theme-color"]');if(t)t.content=M[r]};var v="dark";try{v=localStorage.getItem("cth")||"dark"}catch(e){}setCT(v,1);try{mq&&mq.addEventListener("change",function(){if(window.CTM==="auto")setCT("auto",1)})}catch(e){}})()</script></head><body>
+<header><h1>🧾 The Yuvi's Cafe – Counter</h1><div class="bar"><span id="st">Press Start</span><label><input type="checkbox" id="auto" checked> Auto print</label><label><input type="checkbox" id="rb"> RawBT (Android)</label><button id="go">Start</button><button class="g x" id="stp" style="display:none">⏹ Stop</button><button class="g" id="pr">Connect printer</button><button id="nb">🧾 Naya Bill</button><button class="g" id="itb">📋 Items</button><a class="gl" href="https://anuj77213.github.io/YSMC/" target="_blank" rel="noopener">🌐 Website</a><button class="g" id="hv">📁 History (0)</button><button class="g x" id="da" style="display:none">🗑 Delete</button><button class="g" id="test">Test print</button></div></header>
+<div class="hint">Naye orders yahan dikhenge aur <b>bill apne aap print hoga</b> 🖨️</div><div class="sech" id="sech">Live Orders</div>
+<main id="list"><p class="n">Abhi koi live order nahi.</p></main>
+<div id="mb"><div class="mh"><h2>🧾 Naya Bill (manual)</h2><button class="g" id="mx">✕ Band karein</button></div>
+<div class="mt2"><input id="ms" placeholder="🔍 Dish dhundein…" style="flex:1 1 100%"><input id="mcn" placeholder="Extra item ka naam" style="flex:2 1 140px"><input id="mcp" type="number" inputmode="numeric" placeholder="₹ price" style="flex:1 1 80px"><button class="g" id="mca">+ Add</button></div>
+<div id="mchips"></div><div id="mlist"></div>
+<div class="mf"><div style="display:flex;gap:8px"><input id="mt" placeholder="Table (optional)" style="width:36%"><input id="mn" placeholder="Naam (optional)" style="flex:1"></div><div style="display:flex;gap:8px"><input id="md" type="number" inputmode="numeric" placeholder="Discount ₹" style="flex:1"><select id="mpay" style="flex:1"><option>Cash</option><option>UPI</option><option>Card</option></select></div><div style="display:flex;gap:8px;align-items:center"><b id="mtot" style="flex:1;font-size:18px">₹0</b><button class="g" id="mcl">Clear</button><button id="mpr">🖨 Print Bill</button></div></div></div>
+<div id="im"><div class="mh"><h2>📋 Items</h2><button id="imn">➕ Naya Item</button><button class="g" id="imx">✕</button></div><div class="mt2"><input id="is" placeholder="🔍 Dhundein…" style="flex:1 1 100%"><button class="g" id="ilow">⚠ Kam stock</button></div><div id="il"></div><div class="mf" id="mf"></div></div>
+<div id="ifm"><div class="mh"><h2 id="iht">Add Menu Item</h2><button class="g" id="ifx">✕</button></div><div id="ifb" style="padding:14px 16px;display:grid;gap:8px;max-width:480px;width:100%;box-sizing:border-box">
+<label>Item Name *</label><input id="fn" placeholder="Tap to Enter"><label>Item Image</label><input id="fi" type="file" accept="image/*"><img id="fpv" alt="" style="display:none;width:90px;height:90px;object-fit:cover;border-radius:12px">
+<label>Item Category</label><input id="fc" list="fcl" placeholder="Category chunein ya naya likhein"><datalist id="fcl"></datalist>
+<label>Sale Price</label><div style="display:flex;gap:8px"><input id="fpr" type="number" inputmode="decimal" placeholder="Tap to Enter" style="flex:1"><select id="fm" style="width:auto"><option value="w">Without Tax</option><option value="i">With Tax</option></select></div>
+<label>Tax Percentage</label><select id="ft"><option value="0">None</option><option>5</option><option>12</option><option>18</option><option>28</option></select>
+<label>Current Stock</label><input id="fs" type="number" inputmode="numeric" placeholder="Khali = stock track nahi">
+<div style="display:flex;gap:8px;margin-top:6px"><button class="g" id="fsn" style="flex:1">Save &amp; New</button><button id="fsv" style="flex:1">Save Item</button></div><button class="g x" id="fdl" style="display:none">🗑 Item hatao</button></div></div>
+<div id="bill"></div>
+<script>
+var TOPIC="chashni-5ccc24498293c2", NAME="The Yuvi's Cafe";
+var $=function(i){return document.getElementById(i)};
+var hist=[],gone=[],view="live",done=[],queue=[],busy=false,ac=null,orders=[],port=null,started=false;
+try{done=JSON.parse(localStorage.getItem("done")||"[]")}catch(e){}
+try{hist=JSON.parse(localStorage.getItem("hist")||"[]")}catch(e){}
+try{gone=JSON.parse(localStorage.getItem("gone")||"[]")}catch(e){}
+function saveH(){try{localStorage.setItem("hist",JSON.stringify(hist.slice(0,500)));localStorage.setItem("gone",JSON.stringify(gone.slice(-1000)))}catch(e){}}
+function archive(id){var i=-1;orders.forEach(function(x,k){if(x.id===id)i=k});if(i>=0){var o=orders.splice(i,1)[0];if(!hist.some(function(x){return x.id===id}))hist.unshift(o);saveH()}}
+function find(id){return orders.concat(hist).filter(function(x){return x.id===id})[0]}
+function save(){try{localStorage.setItem("done",JSON.stringify(done.slice(-300)))}catch(e){}}
+function mark(id){if(done.indexOf(id)<0){done.push(id);save()}}
+var acked=[];
+function ack(id){if(acked.indexOf(id)>=0||/^TEST/.test(id))return;acked.push(id);try{fetch("https://ntfy.sh/"+TOPIC+"-ack",{method:"POST",body:JSON.stringify({id:id,status:"printed",ts:Date.now()})}).catch(function(){})}catch(e){}}
+function printed(id){mark(id);ack(id);archive(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function zbill(o){
+  var h='<div class="c"><div style="font-size:30px;font-weight:900;border:2px solid #000;padding:4px 0">'+esc(o.src)+'</div>'+(o.oid?'<div style="font-size:18px;margin-top:4px">ID: <b>'+esc(o.oid)+'</b></div>':'')+'<div>'+new Date(o.ts).toLocaleString("en-IN")+'</div></div><hr>';
+  o.items.forEach(function(l){var a=String(l).split("|");h+='<div>'+esc(a[0])+' x '+esc(a[1])+'</div>'});
+  return h+'<hr><div class="c" style="font-weight:900;font-size:18px">'+esc(o.src)+' ORDER</div><br><br><br>';
+}
+function zraw(o){
+  var hr="-".repeat(32),T=["\x1ba\x01\x1bE\x01\x1d!\x33"+o.src+"\x1d!\x00\x1bE\x00"];
+  if(o.oid)T.push("\x1d!\x11ID: "+ascii(o.oid)+"\x1d!\x00");
+  T.push(ascii(new Date(o.ts).toLocaleString("en-IN")),"\x1ba\x00"+hr);
+  o.items.forEach(function(l){var a=String(l).split("|");T.push(ascii(a[0]+" x "+a[1]))});
+  T.push(hr,"\x1ba\x01\x1bE\x01"+o.src+" ORDER\x1bE\x00\x1ba\x00","","","","");
+  return new TextEncoder().encode("\x1b@"+T.join("\n")+"\n");
+}
+function ascii(s){return String(s).replace(/[\u00a0\u202f]/g," ").replace(/[^\x20-\x7E]/g,"?")}
+function wr(l,r){var w=32-r.length-1,n=ascii(l),out=[];while(n.length>w){out.push(n.slice(0,w));n=n.slice(w)}out.push(n+" ".repeat(Math.max(1,32-n.length-r.length))+r);return out.join("\n")}
+var BILLNAME="The Yuvi Cafe",ADDR="The Yuvi Cafe Rameshwar Khandwa",PHONE="9575550051";
+function bd(ts){var d=new Date(ts),p=function(n){return String(n).padStart(2,"0")};return{d:p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+String(d.getFullYear()).slice(2),t:p(d.getHours())+":"+p(d.getMinutes())}}
+function tno(t){t=String(t||"");return/^\d$/.test(t)?"0"+t:t}
+function money(x){return(Math.round((+x||0)*100)/100).toFixed(2)}
+function rate(x){return String(Math.round((+x||0)*100)/100)}
+function wrapw(s,w){var out=[],cur="";String(s).split(/\s+/).forEach(function(wd){while(wd.length>w){if(cur){out.push(cur);cur=""}out.push(wd.slice(0,w));wd=wd.slice(w)}if(!cur)cur=wd;else if((cur+" "+wd).length<=w)cur+=" "+wd;else{out.push(cur);cur=wd}});if(cur)out.push(cur);return out}
+function lr(l,r){l=ascii(l);r=ascii(r);return l+" ".repeat(Math.max(1,32-l.length-r.length))+r}
+function irow(a){var nm=wrapw(ascii(a[1]),12),rows=[nm[0].padEnd(12)+" "+String(a[0]).padStart(3)+" "+rate(a[2]).padStart(6)+" "+money(a[0]*a[2]).padStart(8)];nm.slice(1).forEach(function(x){rows.push(x)});return rows}
+function bill(o){
+  if(o.src)return zbill(o);
+  var b=bd(o.ts),R=function(l,r,s){return'<div class="r"'+(s?' style="'+s+'"':'')+'><span>'+l+'</span><span>'+r+'</span></div>'};
+  var h='<div class="yb"><div class="c"><div style="font-size:21px;font-weight:900;line-height:1.1">'+esc(BILLNAME)+'</div><div>'+esc(ADDR)+'</div><div style="font-size:14px;font-weight:700">Ph: '+esc(PHONE)+'</div></div><hr>'
+  +R('DATE : '+b.d,'TIME : '+b.t,'font-size:10px;white-space:nowrap')+R('TABLE NO. : '+esc(tno(o.table)),'USER : '+esc(String(o.name||"").slice(0,8)),'font-size:10px;white-space:nowrap')+'<div>Bill No : '+esc(o.id)+'</div><hr>'
+  +'<div class="it"><span>Item Name</span><span>Qty</span><span>Rate</span><span>Amount</span></div><hr>';
+  o.items.forEach(function(l){var a=String(l).split("|");h+='<div class="it"><span>'+esc(a[1])+'</span><span>'+esc(a[0])+'</span><span>'+esc(rate(a[2]))+'</span><span>'+money(a[0]*a[2])+'</span></div>'});
+  h+='<hr>'+(o.disc?R('Discount','-'+money(o.disc)):'')+(o.tax?R('GST (incl.)',money(o.tax)):'')+R('Total :',money(o.total),'font-size:16px;font-weight:900');
+  h+='<hr>'+(o.pay?'<div>Paid by: '+esc(o.pay)+'</div>':'')+(o.note?'<div>Note: '+esc(o.note)+'</div><hr>':'');
+  return h+'<div class="c">Thank you for visiting<br><b style="font-size:14px">'+esc(BILLNAME)+' &#9825;</b></div></div><br><br><br>';
+}
+function rawData(o){
+  if(o.src)return zraw(o);
+  var hr="-".repeat(32),b=bd(o.ts),L=["\x1ba\x01\x1bE\x01\x1d!\x11"+BILLNAME+"\x1d!\x00\x1bE\x00",ascii(ADDR),"Ph: "+PHONE,"\x1ba\x00"+hr,
+    lr("DATE : "+b.d,"TIME : "+b.t),lr("TABLE NO. : "+tno(o.table),"USER : "+String(o.name||"").slice(0,9)),"Bill No : "+ascii(o.id),hr,
+    "Item Name".padEnd(12)+" "+"Qty".padStart(3)+" "+"Rate".padStart(6)+" "+"Amount".padStart(8),hr];
+  o.items.forEach(function(l){irow(String(l).split("|")).forEach(function(r){L.push(r)})});
+  L.push(hr);if(o.disc)L.push(lr("Discount","-"+money(o.disc)));if(o.tax)L.push(lr("GST (incl.)",money(o.tax)));
+  L.push("\x1bE\x01\x1d!\x01"+lr("Total :",money(o.total))+"\x1d!\x00\x1bE\x00");
+  if(o.pay)L.push("Paid by: "+ascii(o.pay));
+  if(o.note){L.push(hr);wrapw(ascii("Note: "+o.note),32).forEach(function(r){L.push(r)})}
+  L.push(hr,"\x1ba\x01Thank you for visiting","\x1bE\x01"+BILLNAME+"\x1bE\x00\x1ba\x00","","","","");
+  return new TextEncoder().encode("\x1b@"+L.join("\n")+"\n");
+}
+function rbUrl(o){return "intent:base64,"+btoa(String.fromCharCode.apply(null,rawData(o)))+"#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;"}
+function raw(o){
+  var data=rawData(o),w=port.writable.getWriter();
+  return w.write(data).then(function(){w.releaseLock()},function(e){try{w.releaseLock()}catch(x){}throw e});
+}
+function openPort(p){return p.open({baudRate:9600}).then(function(){port=p;$("pr").textContent="Printer connected ✓"})}
+function pump(){
+  if(busy||!queue.length)return;busy=true;var o=queue.shift();
+  var fin=function(){printed(o.id);busy=false;draw();setTimeout(pump,800)};
+  var web=function(){$("bill").innerHTML=bill(o);setTimeout(function(){window.print();fin()},150)};
+  if(port)raw(o).then(fin,function(){port=null;$("pr").textContent="Connect printer";web()});else if($("rb").checked){busy=false;draw();setTimeout(pump,0)}else web();
+}
+function card(o){
+  var d=done.indexOf(o.id)>=0,h=view==="hist";
+  return '<div class="o '+(d?'done':'new')+'"'+(o.src?' style="border:3px solid '+(o.src==="ZOMATO"?"#e23744":"#fc8019")+'"':'')+'>'+(h?'':'<button class="cl" data-c="'+esc(o.id)+'" aria-label="Close order" title="Order band karein">✕</button>')+'<h3>'+(o.src?'<span class="tb" style="background:'+(o.src==="ZOMATO"?"#e23744":"#fc8019")+'">'+esc(o.src)+'</span>':'')+(o.table?'<span class="tb">Table '+esc(o.table)+'</span>':'')+'#'+esc(o.id)+' <span class="bd '+(d?'d">✓ PRINT HO GAYA':'n">NAYA')+'</span></h3><div class="n">'+(h?new Date(o.ts).toLocaleString("en-IN"):new Date(o.ts).toLocaleTimeString("en-IN"))+(o.name?' · '+esc(o.name):'')+'</div><ul>'+o.items.map(function(l){var a=String(l).split("|");return '<li>'+esc(a[0])+' x '+esc(a[1])+'</li>'}).join("")+'</ul>'+(o.src?'':'<b>₹'+esc(o.total)+'</b>')+(o.note?'<div class="n">Note: '+esc(o.note)+'</div>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+($("rb").checked?'<a class="pbtn'+(d?' dn':'')+'" data-p="'+esc(o.id)+'" href="'+rbUrl(o)+'">🖨 '+(d?'Dobara print':'Print')+' (RawBT)</a>':'<button class="g" data-i="'+esc(o.id)+'">'+(d?'Dobara print':'Reprint')+'</button>')+(o.src?'':'<button class="g" data-w="'+esc(o.id)+'">📲 WhatsApp</button>')+(h?'<button class="g x" data-x="'+esc(o.id)+'">🗑 Delete</button>':'')+'</div></div>';
+}
+function draw(){
+  var h=view==="hist",list=h?hist.slice().sort(function(a,b){return b.ts-a.ts}):orders;
+  $("sech").textContent=h?"History":"Live Orders";document.body.classList.toggle("vh",h);
+  $("hv").textContent=h?"← Live orders":"📁 History ("+hist.length+")";
+  $("da").style.display=h&&hist.length?"":"none";
+  $("list").innerHTML=list.length?list.map(card).join(""):'<p class="n">'+(h?"History khali hai. Print ho chuke orders yahan save hote hain.":"Abhi koi live order nahi.")+'</p>';
+}
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.2;o.start();o.stop(ac.currentTime+.4)}catch(e){}}
+function add(o,fresh){
+  if(!o||!Array.isArray(o.items)||!o.id||gone.indexOf(o.id)>=0||orders.some(function(x){return x.id===o.id})||hist.some(function(x){return x.id===o.id}))return;
+  if(done.indexOf(o.id)>=0){hist.unshift(o);saveH();draw();return}
+  orders.unshift(o);draw();
+  if($("auto").checked){queue.push(o);pump()}if(fresh)beep();
+}
+var ES=null,WL=null;
+function connect(){
+  if(ES)ES.close();
+  var es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=12h");
+  es.onopen=function(){$("st").textContent="● Connected, waiting for orders"};
+  es.onerror=function(){$("st").textContent="Reconnecting…"};
+  es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event==="message"){var o=JSON.parse(m.message);if(m.time)o.ts=m.time*1000;add(o,true)}}catch(x){}};
+}
+function lock(){try{navigator.wakeLock.request("screen").then(function(l){WL=l}).catch(function(){})}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(started&&!document.hidden)lock()});
+$("go").onclick=function(){this.style.display="none";$("stp").style.display="";started=true;beep();lock();connect();if(navigator.serial)navigator.serial.getPorts().then(function(ps){if(ps[0])openPort(ps[0]).catch(function(){})})};
+$("stp").onclick=function(){if(!confirm("Orders lena band kar dein? Nayi orders tab tak nahi aayengi jab tak Start na dabayein."))return;started=false;if(ES){ES.close();ES=null}try{if(WL){WL.release();WL=null}}catch(e){}this.style.display="none";$("go").style.display="";$("st").textContent="Band hai. Start dabayein"};
+$("auto").onchange=function(){if(this.checked){orders.slice().forEach(function(o){mark(o.id);archive(o.id)})}draw()};
+if(navigator.serial){$("pr").onclick=function(){navigator.serial.requestPort().then(openPort).catch(function(){});};navigator.serial.addEventListener("disconnect",function(){port=null;$("pr").textContent="Connect printer"})}else{$("pr").style.display="none"}
+$("test").onclick=function(){var t={id:"TEST"+Date.now().toString(36).slice(-3).toUpperCase(),table:"1",name:"Test",note:"Test bill",items:["2|Veggie Pizza|210","1|Cold Coffee|115"],total:535,ts:Date.now()};if($("rb").checked)add(t,false);else{queue.push(t);pump()}};
+$("rb").onchange=draw;if(/Android/i.test(navigator.userAgent))$("rb").checked=true;
+$("hv").onclick=function(){view=view==="hist"?"live":"hist";draw()};
+$("da").onclick=function(){if(!hist.length||!confirm("History ke saare "+hist.length+" orders delete kar dein? Ye wapas nahi aayenge."))return;hist.forEach(function(o){gone.push(o.id)});hist=[];saveH();draw()};
+$("list").onclick=function(e){var Q="Ye order pehle print ho chuka hai. Dobara print karein?";
+  var wb=e.target.closest("[data-w]");if(wb){var wo=find(wb.getAttribute("data-w"));if(wo){var t=NAME+"\nBill #"+wo.id+"\n";wo.items.forEach(function(l){var a=String(l).split("|");t+=a[0]+" x "+a[1]+" = Rs "+(a[0]*a[2]||0)+"\n"});if(wo.disc)t+="Discount: -Rs "+wo.disc+"\n";t+="TOTAL: Rs "+wo.total+"\nThank you! Visit again";window.open("https://wa.me/?text="+encodeURIComponent(t))}return}
+  var cb=e.target.closest("[data-c]");if(cb){var cid=cb.getAttribute("data-c");if(confirm("Ye order band kar dein? Ye print nahi hoga aur list se hat jayega.")){orders=orders.filter(function(o){return o.id!==cid});queue=queue.filter(function(o){return o.id!==cid});hist=hist.filter(function(o){return o.id!==cid});gone.push(cid);saveH();draw()}return}
+  var xb=e.target.closest("[data-x]");if(xb){var xid=xb.getAttribute("data-x");if(confirm("Ye order delete kar dein?")){hist=hist.filter(function(o){return o.id!==xid});gone.push(xid);saveH();draw()}return}
+  var pb=e.target.closest("[data-p]");if(pb){var id=pb.getAttribute("data-p");if(done.indexOf(id)>=0&&!confirm(Q)){e.preventDefault();return}setTimeout(function(){printed(id);draw()},400);return}
+  var b=e.target.closest("[data-i]");if(b){var o=find(b.getAttribute("data-i"));if(!o)return;if(done.indexOf(o.id)>=0&&!confirm(Q))return;queue.push(o);pump()}};
+
+var MENU=[
+    ["Coffee & Cold Brew","Coffee","☕","","Hot Coffee|30;Coffee Latte|50;Americano|70;Cappuccino|70;Hazelnut Coffee|70;Hot Chocolate|70"],
+    ["Coffee & Cold Brew","Cold Brew","🧊","Extra thick +₹20","Regular Cold Coffee|90;CC with Choco-Chips|100;CC with Ice-Cream|120;CC with Hazelnut|130;CC with Brownie|140;Extra Thick (add-on)|20"],
+    ["Snacks & Fries","Snacks","🍢","","Cheese Ball|150;Chilli Mushroom|180;Corn Chat|120;Hara-Bhara Kabbab|130;Mexican Bullet|200"],
+    ["Snacks & Fries","Fries","🍟","","Classic Salt|90;Peri-Peri Fries|90;Tandoori Fries|90;Chili Garlic Fries|90;Schezwan Fries|90;Cheese Fries|130"],
+    ["Sandwiches","Sandwiches","🥪","","Butter Cheese Sandwich|70;Bombay Kaccha Sandwich|70;Veggie Sandwich|90;Cheese Chutney Sandwich|90;Cheese Chilli Sandwich|100;Cheese Corn Sandwich|100;Bombay Masala Sandwich|110;Panjabi Masala Sandwich|120;Lit Spicy Sandwich|150;Panjabi Paneer Sandwich|150;Peri-Peri Paneer Sandwich|150;Tandoori Paneer Sandwich|150"],
+    ["Sandwiches","Jumbo Sandwiches","🥖","","Veggie Jumbo Sandwich|170;Paneer Panjabi Jumbo Sandwich|170;Lit Spicy Jumbo Sandwich|170;Peri-Peri Jumbo Sandwich|170;Paneer Tandoori Jumbo Sandwich|170;Pizza Delight Jumbo Sandwich|190"],
+    ["Maggie","Maggie","🍜","Add cheese +₹30","Double Masala Maggie|70;Veg Maggie|90;Sweet Corn Maggie|90;Peri-Peri Maggie|90;Panjabi Tadka Maggie|130;Butter Tadka Maggie|110;Schezwan Maggie|100;Extra Cheese (add-on)|30"],
+    ["Maggie","Maggie Bhel","🥗","","Peri-Peri Maggie Bhel|100;Tandoori Maggie Bhel|100;Panjabi Maggie Bhel|100;Cheese Maggie Bhel|120"],
+    ["Chin-Chow & Rolls","Chin-Chow","🥡","","Noodles|100;Hakka Noodles|120;Manchurian (Gravy)|100;Manchurian (Dry)|120;Veg Lollipop (5pc)|120;Manchoodles|130;Chilli Paneer (Gravy)|160;Chilli Paneer (Dry)|180"],
+    ["Chin-Chow & Rolls","Frankies","🌯","","Veg Frankie|100;Masala Frankie|100;Panjabi Paneer Frankie|130;Schezwan Paneer Frankie|140;Tandoori Paneer Frankie|130;Harisha Paneer Frankie|140"],
+    ["Chin-Chow & Rolls","Momos","🥟","Peri-Peri / Tandoori flavour +₹20","Veg Momo|100;Paneer Momo|150;Cheese Momo|130;Peri-Peri / Tandoori Flavour (add-on)|20"],
+    ["Pasta & Pizza","Pasta","🍝","Red, White & Pink","Hot Garlic Pasta|170;Sweet Corn Pasta|170;Veg Pasta|180;Peri-Peri Pasta|180;Alfredo Pasta|210;Lasagna|350"],
+    ["Pasta & Pizza","Pizza","🍕","Cheese burst +₹30","Margherita Pizza|120;Onion & Capsicum Pizza|120;Sweet Corn Pizza|130;Paneer Pizza|130;Veggie Pizza|160;Panjabi Red Hot Pizza|190;Special Paneer Pizza|170;Veggie Supreme Pizza|220;Cheese Master Pizza|240;Special Tandoori Pizza|260;Special Makhani Pizza|260;Cheese Burst (add-on)|30"],
+    ["Waffles & Desserts","Bubble Waffle","🧇","","Kit-Kat Crunch Waffle|190;Mr. Oreo Waffle|190;Blueberry Waffle|190;Kit-Kella Waffle|210;Red Velvet Waffle|200;Chocolate Overloaded Waffle|220"],
+    ["Waffles & Desserts","Biscuit Waffle","🧇","Ice-Cream +₹20","Blueberry Biscuit Waffle|80;Choco & White Biscuit Waffle|70;Hazelnut Biscuit Waffle|80;Kit-Kat Crunch Biscuit Waffle|80;Kit-Kella Biscuit Waffle|90;Lotus Biscoff Biscuit Waffle|60;Mr. Oreo Biscuit Waffle|70;Nutella Biscuit Waffle|80;Red Velvet Biscuit Waffle|80;Triple Chocolate Biscuit Waffle|90"],
+    ["Waffles & Desserts","Waffle-Wich","🥪","Ice-Cream +₹30","Blueberry Waffle-Wich|150;Kitkat Crunch Waffle-Wich|170;Kitkat Nutella Mix Waffle-Wich|210;Mr. Oreo Waffle-Wich|170;Nutella Waffle-Wich|190;Lotus Biscoff Waffle-Wich|200;Triple Chocolate Waffle-Wich|170;Red Velvet Waffle-Wich|170"],
+    ["Waffles & Desserts","Waffle Cake","🍰","Add-on: Nutella, Blueberry, Lotus, Kitkat +₹100","Single Layer Cake|250;Double Layer Cake|400;Cake Add-on: Nutella / Blueberry / Lotus / Kitkat|100"],
+    ["Waffles & Desserts","Mini-Pancakes","🥞","","Berry Deep Pancake|110;Choco Brownie Pancake|130;Red Velvet Pancake|110;Tripple Chocolate Pancake|120"],
+    ["Waffles & Desserts","Brownie","🍫","","Brownie With Ice-Cream|130;Sizzing Brownie|160"],
+    ["Shakes","Milkshakes","🥤","Smoothie +₹40","Blackcurrant Milkshake|100;Blueberry Milkshake|100;Butterscotch Milkshake|100;Chocolate Milkshake|100;Chocolate Brownie Shake|130;Kiwi Milkshake|100;Kit-Kat Milkshake|100;Litchi Milkshake|100;Lotus Biscoff Milkshake|150;Mr. Oreo Milkshake|100;Mango Milkshake|100;Nutella Milkshake|130;Rasmalai Milkshake|100;Strawberry Milkshake|100;Smoothie Upgrade (add-on)|40"],
+    ["Shakes","Freakshakes","🍹","","Blueberry Freakshake|150;Banana Freakshake|130;Chocolate Freakshake|150;Lotus Biscoff Freakshake|180;Mr. Oreo Freakshake|130;Mango Freakshake|150;Nutella Freakshake|170;Vanilla Freakshake|120"],
+    ["Mocktails","Mocktails","🍹","","Blue Lagoon Mojito|90;Cranberry Mojito|90;Fresh Lemon Soda|70;Lemon Ice-Tea|90;Mint Mojito|90;Sweet Lemon|70;Virgin Mojito|80;Red Bull Energy Drink|100"],
+    ["Mocktails","Mocktail Sprinkle","🥤","","Kiwi Sprinkle|100;Mango Sprinkle|100;Strawberry Sprinkle|100;Watermelon Sprinkle|100"]
+  ];
+var ITEMS=[],CATS=["Sab"],mq={},mcat="Sab",mqs="",BASE=0,ST={add:[],ed:{}},fed=null,fimg="",ilow=false,EX=[],rper="d";
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem("ytx")||"{}"))}catch(e){}
+try{EX=JSON.parse(localStorage.getItem("ex")||"[]")}catch(e){}
+function stSave(){try{localStorage.setItem("ytx",JSON.stringify(ST))}catch(e){alert("Memory bhar gayi. Image chhoti rakhein ya hatayein.")}}
+function exSave(){try{localStorage.setItem("ex",JSON.stringify(EX.slice(-1000)))}catch(e){}}
+function r2(x){return Math.round(x*100)/100}
+function gp(it){return it.m==="w"&&it.t?it.p*(1+it.t/100):it.p}
+function build(){
+  ITEMS=[];MENU.forEach(function(m){m[4].split(";").forEach(function(s){var a=s.split("|"),e=ST.ed[a[0]]||{};ITEMS.push({n:a[0],p:e.p!=null?e.p:+a[1],c:m[0],t:e.t||0,m:e.m||"i",s:e.s!=null?e.s:null,b:1})})});
+  ST.add.forEach(function(a){ITEMS.push({n:a.n,p:a.p,c:a.c,t:a.t||0,m:a.m||"i",s:a.s==null?null:a.s,img:a.img})});
+  BASE=ITEMS.length;CATS=["Sab"];ITEMS.forEach(function(it){if(CATS.indexOf(it.c)<0)CATS.push(it.c)});
+}
+function mTot(){var t=0,n=0;ITEMS.forEach(function(it,i){if(mq[i]){t+=mq[i]*r2(gp(it));n+=mq[i]}});return[t,n]}
+function mDraw(){
+  var qs=mqs.toLowerCase();
+  $("mchips").innerHTML=CATS.map(function(c){return '<button class="g'+(c===mcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  $("mlist").innerHTML=ITEMS.map(function(it,i){return{it:it,i:i}}).filter(function(x){return(mcat==="Sab"||x.it.c===mcat)&&(!qs||x.it.n.toLowerCase().indexOf(qs)>-1)}).map(function(x){var q=mq[x.i]||0,it=x.it;return '<div class="mi'+(q?' on':'')+'"><div><b>'+esc(it.n)+'</b><div class="n">₹'+it.p+(it.t?' +'+it.t+'%':'')+(it.s!=null?(it.s>0?' · stock '+it.s:' · <span style="color:#c0392b">stock khatam</span>'):'')+'</div></div><div class="q"><button class="g" data-a="-" data-k="'+x.i+'">−</button><span>'+q+'</span><button data-a="+" data-k="'+x.i+'">+</button></div></div>'}).join("")||'<p class="n" style="padding:16px">Kuch nahi mila</p>';
+  var t=mTot(),d=Math.min(t[0],+$("md").value||0);$("mtot").textContent="₹"+Math.round(t[0]-d)+" ("+t[1]+" items)";
+}
+function mReset(){mq={};ITEMS.length=BASE;CATS=["Sab"];ITEMS.forEach(function(it){if(CATS.indexOf(it.c)<0)CATS.push(it.c)});mcat="Sab";mqs="";["ms","mcn","mcp","mt","mn","md"].forEach(function(i){$(i).value=""})}
+build();
+$("nb").onclick=function(){mReset();mDraw();$("mb").classList.add("on")};
+$("mx").onclick=function(){$("mb").classList.remove("on")};
+$("mcl").onclick=function(){mReset();mDraw()};
+$("ms").oninput=function(){mqs=this.value;mDraw()};$("md").oninput=mDraw;
+$("mca").onclick=function(){var n=$("mcn").value.trim().replace(/[|;]/g," "),p=+$("mcp").value;if(!n||$("mcp").value===""||!(p>=0)){alert("Extra item ka naam aur price likhein");return}ITEMS.push({n:n,p:p,c:"Custom",t:0,m:"i",s:null});if(CATS.indexOf("Custom")<0)CATS.push("Custom");mq[ITEMS.length-1]=1;mcat="Custom";$("mcn").value="";$("mcp").value="";mDraw()};
+$("mb").onclick=function(e){
+  var b=e.target.closest("[data-a]");if(b){var k=+b.getAttribute("data-k"),i0=ITEMS[k],pl=b.getAttribute("data-a")==="+";if(pl&&i0.s!=null&&(mq[k]||0)>=i0.s&&!confirm("Stock sirf "+i0.s+" hai ("+i0.n+"). Phir bhi add karein?"))return;mq[k]=Math.max(0,(mq[k]||0)+(pl?1:-1));mDraw();return}
+  var c=e.target.closest("[data-c]");if(c){mcat=c.getAttribute("data-c");mDraw()}
+};
+function setStock(it,s){it.s=s;if(it.b){ST.ed[it.n]=ST.ed[it.n]||{};ST.ed[it.n].s=s}else ST.add.forEach(function(a){if(a.n===it.n)a.s=s})}
+$("mpr").onclick=function(){
+  var items=[],tot=0,tax=0;
+  ITEMS.forEach(function(it,i){var q=mq[i];if(!q)return;var g=r2(gp(it));items.push(q+"|"+it.n+"|"+g);tot+=g*q;tax+=(g-g/(1+(it.t||0)/100))*q;if(it.s!=null)setStock(it,Math.max(0,it.s-q))});
+  if(!items.length){alert("Pehle kuch items chunein");return}
+  var d=Math.min(tot,+$("md").value||0);
+  var o={id:"B"+Date.now().toString(36).slice(-5).toUpperCase(),man:1,table:$("mt").value.trim().slice(0,10),name:$("mn").value.trim().slice(0,40),note:"",items:items,total:Math.round(tot-d),tax:Math.round(tax),disc:d||0,pay:$("mpay").value,ts:Date.now()};
+  stSave();$("mb").classList.remove("on");mReset();build();view="live";orders.unshift(o);draw();
+  if($("rb").checked){location.href=rbUrl(o);setTimeout(function(){printed(o.id);draw()},400)}else{queue.push(o);pump()}
+};
+/* Items manager */
+function iDraw(){
+  var q=$("is").value.toLowerCase();
+  $("il").innerHTML=ITEMS.map(function(it,i){return{it:it,i:i}}).filter(function(x){return(!ilow||(x.it.s!=null&&x.it.s<=5))&&(!q||x.it.n.toLowerCase().indexOf(q)>-1||x.it.c.toLowerCase().indexOf(q)>-1)}).map(function(x){var it=x.it;return '<div class="mi"><div style="display:flex;gap:10px;align-items:center">'+(it.img?'<img src="'+it.img+'" alt="" style="width:42px;height:42px;border-radius:8px;object-fit:cover">':'')+'<div><b>'+esc(it.n)+'</b><div class="n">'+esc(it.c)+' · ₹'+it.p+(it.t?' +'+it.t+'% GST':'')+(it.s!=null?' · stock '+it.s+(it.s<=5?' <span style="color:#c0392b;font-weight:700">⚠ kam</span>':''):'')+'</div></div></div><button class="g" data-e="'+x.i+'">Edit</button></div>'}).join("")||'<p class="n" style="padding:16px">Kuch nahi mila</p>';
+}
+function fOpen(i){
+  fed=i>=0?ITEMS[i]:null;var it=fed||{n:"",c:"",p:"",t:0,m:"w",s:null};fimg=it.img||"";
+  $("iht").textContent=fed?"Edit Item":"Add Menu Item";
+  $("fn").value=it.n;$("fn").disabled=!!(fed&&fed.b);$("fc").value=it.c;$("fc").disabled=!!(fed&&fed.b);
+  $("fpr").value=it.p;$("fm").value=it.m;$("ft").value=String(it.t||0);$("fs").value=it.s==null?"":it.s;
+  $("fpv").style.display=fimg?"block":"none";$("fpv").src=fimg;$("fi").value="";$("fdl").style.display=fed&&!fed.b?"":"none";
+  $("fcl").innerHTML=CATS.filter(function(x){return x!=="Sab"}).map(function(x){return '<option value="'+esc(x)+'">'}).join("");
+  $("ifm").classList.add("on");
+}
+function fSave(again){
+  var n=$("fn").value.trim().replace(/[|;]/g," "),pv=$("fpr").value,p=+pv;
+  if(!n||pv===""||!(p>=0)){alert("Item ka naam aur price zaroori hai");return}
+  var cat=$("fc").value.trim()||"Other",t=+$("ft").value,m=$("fm").value,s=$("fs").value===""?null:+$("fs").value;
+  if(fed&&fed.b)ST.ed[fed.n]={p:p,t:t,m:m,s:s};
+  else if(fed)ST.add.forEach(function(a){if(a.n===fed.n)Object.assign(a,{n:n,p:p,c:cat,t:t,m:m,s:s,img:fimg})});
+  else{if(ITEMS.some(function(i){return i.n.toLowerCase()===n.toLowerCase()})){alert("Ye item pehle se hai");return}ST.add.push({n:n,p:p,c:cat,t:t,m:m,s:s,img:fimg})}
+  stSave();build();iDraw();
+  if(again){fOpen(-1);$("fc").value=cat}else $("ifm").classList.remove("on");
+}
+$("itb").onclick=function(){mReset();build();$("is").value="";iDraw();$("im").classList.add("on")};
+$("imx").onclick=function(){$("im").classList.remove("on")};
+$("imn").onclick=function(){fOpen(-1)};
+$("ifx").onclick=function(){$("ifm").classList.remove("on")};
+$("is").oninput=iDraw;$("ilow").onclick=function(){ilow=!ilow;this.classList.toggle("on",ilow);iDraw()};
+$("il").onclick=function(e){var b=e.target.closest("[data-e]");if(b)fOpen(+b.getAttribute("data-e"))};
+$("fsv").onclick=function(){fSave(false)};$("fsn").onclick=function(){fSave(true)};
+$("fdl").onclick=function(){if(fed&&confirm("Ye item hata dein?")){ST.add=ST.add.filter(function(a){return a.n!==fed.n});stSave();build();iDraw();$("ifm").classList.remove("on")}};
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,160/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);fimg=cv.toDataURL("image/jpeg",.7);$("fpv").src=fimg;$("fpv").style.display="block"};im.src=r.result};r.readAsDataURL(f)};
+draw();
+</script>
+<script src="counter-publish.js"></script>
+<script src="counter-nav.js"></script></body></html>
